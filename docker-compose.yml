@@ -1,0 +1,18 @@
+services:
+  backend:
+    build: ./backend
+    image: pelocal-backend-image
+    container_name: pelocal-backend
+    ports:
+      - "8000:8000"
+    restart: always
+
+  frontend:
+    build: ./frontend
+    image: pelocal-frontend-image
+    container_name: pelocal-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    restart: always
